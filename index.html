@@ -1,0 +1,863 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sus Vasquez - Professional Guitarist</title>
+  <meta name="description" content="Sus Vasquez is a professional guitarist based in NYC and LA. Touring with Karol G, Benson Boone, and more.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,700;1,400;1,700&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+    :root {
+      --bg: #ffffff;
+      --text: #1a1a1a;
+      --text-light: #555;
+      --accent: #1a1a1a;
+      --section-alt: #f7f7f7;
+      --border: #e0e0e0;
+      --max-width: 1200px;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Montserrat', sans-serif;
+      color: var(--text);
+      background: var(--bg);
+      line-height: 1.7;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    img { max-width: 100%; height: auto; display: block; }
+    a { color: inherit; text-decoration: none; }
+
+    /* NAV */
+    .nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      background: rgba(255,255,255,0.95);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+      transition: box-shadow 0.3s;
+    }
+    .nav.scrolled { box-shadow: 0 2px 20px rgba(0,0,0,0.08); }
+    .nav-inner {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 12px 24px;
+    }
+    .nav-logo img { height: 40px; filter: invert(1); }
+    .nav-links { display: flex; gap: 32px; list-style: none; }
+    .nav-links a {
+      font-size: 13px;
+      font-weight: 500;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      transition: opacity 0.2s;
+    }
+    .nav-links a:hover { opacity: 0.5; }
+
+    .hamburger {
+      display: none; cursor: pointer; flex-direction: column;
+      gap: 5px; background: none; border: none; padding: 4px;
+    }
+    .hamburger span { display: block; width: 24px; height: 2px; background: var(--text); transition: 0.3s; }
+
+    /* 1. HERO IMAGE */
+    .hero-image {
+      position: relative;
+      width: 100%;
+      height: 100vh;
+      overflow: hidden;
+      margin-top: 64px;
+    }
+    .hero-image img {
+      width: 100%; height: 100%;
+      object-fit: cover;
+      object-position: center top;
+    }
+    .hero-image .hero-overlay {
+      position: absolute; inset: 0;
+      background: rgba(0,0,0,0.3);
+      color: #fff;
+    }
+    .hero-image .hero-overlay {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+    }
+    .hero-image .hero-logo {
+      width: 250px;
+      max-width: 250px;
+      height: auto;
+      margin-bottom: 16px;
+    }
+    .hero-image .subtitle {
+      font-size: 16px;
+      font-weight: 400;
+      letter-spacing: 6px;
+      text-transform: uppercase;
+      opacity: 0.85;
+    }
+
+    /* 2. SOCIAL MEDIA */
+    .social-section {
+      padding: 40px 24px;
+      text-align: center;
+    }
+    .social-icons { display: flex; justify-content: center; gap: 16px; }
+    .social-icons a {
+      width: 44px; height: 44px;
+      border: 1.5px solid var(--text);
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      transition: all 0.3s;
+      font-size: 14px;
+    }
+    .social-icons a:hover { background: var(--text); color: #fff; }
+    .social-icons svg { width: 18px; height: 18px; fill: currentColor; }
+
+    /* SECTIONS */
+    section { padding: 80px 24px; }
+    .section-alt { background: var(--section-alt); }
+    .container { max-width: var(--max-width); margin: 0 auto; }
+
+    .section-title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(28px, 4vw, 42px);
+      text-align: center;
+      margin-bottom: 16px;
+    }
+    .section-subtitle {
+      text-align: center;
+      font-size: 14px;
+      color: var(--text-light);
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      margin-bottom: 48px;
+    }
+
+    /* 3. BIO */
+    .bio-section {
+      max-width: 800px;
+      margin: 0 auto;
+      padding: 60px 24px;
+    }
+    .bio-section p {
+      font-size: 15px;
+      line-height: 1.8;
+      color: var(--text-light);
+      margin-bottom: 16px;
+    }
+
+    /* 4. SPLICE BANNER */
+    .splice-banner {
+      padding: 60px 24px;
+      text-align: center;
+      background: #111;
+      color: #fff;
+    }
+    .splice-banner img {
+      max-width: 500px;
+      margin: 0 auto 24px;
+      border-radius: 8px;
+    }
+    .splice-banner h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: 28px;
+      margin-bottom: 16px;
+    }
+    .btn {
+      display: inline-block;
+      padding: 12px 36px;
+      border: 1.5px solid currentColor;
+      font-size: 13px;
+      font-weight: 600;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      transition: all 0.3s;
+    }
+    .btn:hover { background: #fff; color: #111; }
+    .btn-dark { border-color: var(--text); color: var(--text); }
+    .btn-dark:hover { background: var(--text); color: #fff; }
+
+    /* 5. HIGHLIGHT PERFORMANCES */
+    .video-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      gap: 24px;
+    }
+    .video-card {
+      position: relative;
+      overflow: hidden;
+      border-radius: 4px;
+      background: #eee;
+      display: block;
+    }
+    .video-card img {
+      width: 100%; height: auto;
+      aspect-ratio: 16/10;
+      object-fit: cover;
+      transition: transform 0.5s;
+      display: block;
+    }
+    .video-card:hover img { transform: scale(1.05); }
+    .video-card-info {
+      padding: 14px 16px;
+      background: #fff;
+    }
+    .video-card-info h3 { font-size: 14px; font-weight: 600; margin-bottom: 4px; }
+    .video-card-info p { font-size: 12px; color: var(--text-light); }
+    .play-icon {
+      position: absolute; top: 50%; left: 50%;
+      transform: translate(-50%, -70%);
+      width: 52px; height: 52px;
+      background: rgba(255,255,255,0.9);
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      opacity: 0;
+      transition: opacity 0.3s;
+    }
+    .video-card:hover .play-icon { opacity: 1; }
+    .play-icon svg { width: 18px; height: 18px; fill: #111; margin-left: 3px; }
+
+    /* PHOTO GALLERY */
+    .photo-gallery {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+      gap: 8px;
+    }
+    .photo-gallery a {
+      display: block;
+      position: relative;
+      overflow: hidden;
+    }
+    .photo-gallery a img {
+      width: 100%; height: 250px;
+      object-fit: cover;
+      border-radius: 2px;
+      transition: transform 0.4s, opacity 0.3s;
+      cursor: pointer;
+    }
+    .photo-gallery a:hover img { transform: scale(1.03); opacity: 0.9; }
+    .photo-gallery img {
+      width: 100%; height: 250px;
+      object-fit: cover;
+      border-radius: 2px;
+      transition: opacity 0.3s;
+      cursor: pointer;
+    }
+    .photo-gallery img:hover { opacity: 0.85; }
+
+    /* ARTIST SECTION */
+    .artist-header {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      margin-bottom: 48px;
+    }
+    .artist-header h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(24px, 3.5vw, 36px);
+      text-align: center;
+    }
+    .artist-header a {
+      font-size: 12px;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      opacity: 0.5;
+      transition: opacity 0.2s;
+    }
+    .artist-header a:hover { opacity: 1; }
+
+    /* ABOUT / CONTACT CTA */
+    .cta-section {
+      text-align: center;
+      padding: 100px 24px;
+    }
+    .cta-section h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(36px, 5vw, 56px);
+      margin-bottom: 16px;
+    }
+    .cta-section p {
+      color: var(--text-light);
+      font-size: 15px;
+      margin-bottom: 32px;
+    }
+
+    /* ENDORSEMENTS */
+    .endorsements-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+      gap: 32px;
+      align-items: center;
+      justify-items: center;
+    }
+    .endorsements-grid a {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 12px;
+      filter: grayscale(100%);
+      opacity: 0.6;
+      transition: all 0.3s;
+    }
+    .endorsements-grid a:hover { filter: grayscale(0%); opacity: 1; }
+    .endorsements-grid img { max-height: 50px; max-width: 120px; object-fit: contain; }
+
+    /* GEAR DEMOS */
+    .gear-section { text-align: center; }
+
+    /* PRESS / INTERVIEWS */
+    .press-gallery {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+      gap: 8px;
+    }
+    .press-gallery img {
+      width: 100%; height: 200px;
+      object-fit: cover;
+      border-radius: 2px;
+    }
+
+    /* FOOTER */
+    footer {
+      background: #111;
+      color: #fff;
+      text-align: center;
+      padding: 60px 24px 40px;
+    }
+    footer .social-icons a {
+      border-color: rgba(255,255,255,0.4);
+      color: #fff;
+    }
+    footer .social-icons a:hover {
+      background: #fff;
+      color: #111;
+    }
+    .back-to-top {
+      display: inline-block;
+      margin-top: 32px;
+      font-size: 12px;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      opacity: 0.5;
+      transition: opacity 0.2s;
+    }
+    .back-to-top:hover { opacity: 1; }
+
+    /* LIGHTBOX */
+    .lightbox {
+      display: none; position: fixed; inset: 0; z-index: 200;
+      background: rgba(0,0,0,0.92);
+      align-items: center; justify-content: center;
+      cursor: pointer;
+    }
+    .lightbox.active { display: flex; }
+    .lightbox img { max-width: 90vw; max-height: 90vh; object-fit: contain; border-radius: 4px; }
+    .lightbox-close {
+      position: absolute; top: 24px; right: 24px;
+      color: #fff; font-size: 32px; cursor: pointer;
+      background: none; border: none; line-height: 1;
+    }
+
+    /* MOBILE */
+    @media (max-width: 768px) {
+      .nav-links { display: none; }
+      .nav-links.open {
+        display: flex; flex-direction: column;
+        position: absolute; top: 100%; left: 0; right: 0;
+        background: rgba(255,255,255,0.98);
+        padding: 24px;
+        gap: 20px;
+        border-bottom: 1px solid var(--border);
+      }
+      .hamburger { display: flex; }
+      .video-grid { grid-template-columns: 1fr; }
+      .photo-gallery { grid-template-columns: repeat(2, 1fr); }
+      .endorsements-grid { grid-template-columns: repeat(3, 1fr); gap: 20px; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav class="nav" id="nav">
+  <div class="nav-inner">
+    <a href="#" class="nav-logo">
+      <img src="logo.png" alt="Sus Vasquez">
+    </a>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="#home">Home</a></li>
+      <li><a href="#highlights">Highlights</a></li>
+      <li><a href="#about">About</a></li>
+      <li><a href="#contact">Contact</a></li>
+      <li><a href="https://susvasquez.com/store" target="_blank">Store</a></li>
+    </ul>
+    <button class="hamburger" id="hamburger" aria-label="Menu">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</nav>
+
+<!-- 1. BIG PICTURE ON STAGE -->
+<div class="hero-image" id="home">
+  <img src="hero.jpg" alt="Sus Vasquez performing on stage">
+  <div class="hero-overlay">
+    <img src="hero-logo.png" alt="Sus" class="hero-logo">
+    <p class="subtitle">Guitarist</p>
+  </div>
+</div>
+
+<!-- 2. SOCIAL MEDIA -->
+<div class="social-section">
+  <div class="social-icons">
+    <a href="https://www.facebook.com/susvasquez" target="_blank" aria-label="Facebook">
+      <svg viewBox="0 0 24 24"><path d="M18 2h-3a5 5 0 00-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 011-1h3z"/></svg>
+    </a>
+    <a href="https://www.youtube.com/Susvasquez" target="_blank" aria-label="YouTube">
+      <svg viewBox="0 0 24 24"><path d="M22.54 6.42a2.78 2.78 0 00-1.94-2C18.88 4 12 4 12 4s-6.88 0-8.6.46a2.78 2.78 0 00-1.94 2A29 29 0 001 11.75a29 29 0 00.46 5.33A2.78 2.78 0 003.4 19.1c1.72.46 8.6.46 8.6.46s6.88 0 8.6-.46a2.78 2.78 0 001.94-2 29 29 0 00.46-5.25 29 29 0 00-.46-5.43zM9.75 15.02V8.48l5.75 3.27-5.75 3.27z"/></svg>
+    </a>
+    <a href="https://instagram.com/susvasquez" target="_blank" aria-label="Instagram">
+      <svg viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z"/></svg>
+    </a>
+    <a href="mailto:contact@susvasquez.com" aria-label="Email">
+      <svg viewBox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6" fill="none" stroke="currentColor" stroke-width="2"/></svg>
+    </a>
+  </div>
+</div>
+
+<!-- 3. SHORT BIO / HIGHLIGHTS -->
+<div class="bio-section">
+  <p>Sus Vasquez is a professional guitarist based in NYC and LA. Known for her versatility, she excels in adapting to diverse live and studio settings across various musical styles.</p>
+  <p>Sus is currently featured as a Fender artist and sponsored by Taylor Guitars, Godin Guitars, Tagima Guitars, Dunlop, Elixir Strings, Kemper, Takamine, Eventide, Walrus Audio, and others.</p>
+  <p>Throughout her career, Sus has collaborated with a wide range of artists, including Benson Boone, Karol G, Luis Fonsi, Billy Porter, Jacob Collier, Lolo Zoua&iuml;, Blu DeTiger, Hope Tala, Renforshort, Fletcher, Anna Sofia, Maria Isabel and many more artists in the industry.</p>
+  <p>In 2025 she performed alongside Queen's guitarist Brian May during the Coachella Music Festival.</p>
+  <p>Sus is the guitarist for Grammy-winning, chart-topping Latina artist Karol G, with whom she was the Band Leader and Guitarist on the "Ma&ntilde;ana Ser&aacute; Bonito Tour," the highest-grossing tour by a Latin female artist of all time. Some performances include MetLife Stadium, Bernab&eacute;u Stadium, Rose Bowl, Madison Square Garden, and The O2 Arena, along with appearances on Saturday Night Live, The Today Show, Lollapalooza, Coachella, and the Macy's Thanksgiving Day Parade.</p>
+  <p>She is also the guitarist for American singer-songwriter Benson Boone, performing at festivals and events such as Coachella, Saturday Night Live, the 67th Annual Grammy Awards, MTV Video Music Awards, EMAs, Jimmy Kimmel Live!, BBC Radio 1, The Ellen DeGeneres Show, and numerous tours across Europe, Asia, Australia, and South America.</p>
+  <p>In 2024, she joined Paloma Faith for appearances on "Late Night with Seth Meyers" and "The Today Show."</p>
+  <p>In February 2020, Sus performed in Saudi Arabia with Luis Fonsi during his United Arab Emirates debut.</p>
+</div>
+
+<!-- 4. SPLICE PACK -->
+<section class="splice-banner">
+  <div class="container">
+    <img src="https://images.squarespace-cdn.com/content/v1/58c55488414fb5f3a7691482/726f05ff-21d5-489c-9c73-8365de7e6ac1/nu.wav+Sus+Vasquez+-+Guitar+Heaven+2.jpg" alt="Guitar Heaven Sample Pack">
+    <h2>Splice "Guitar Heaven" Sample Pack</h2>
+    <a href="https://splice.com/sounds/packs/nu-wav/sus-vasquez-guitar-heaven/samples" target="_blank" class="btn">Click Here to Try</a>
+  </div>
+</section>
+
+<!-- 5. HIGHLIGHT PERFORMANCES -->
+<section class="section-alt" id="highlights">
+  <div class="container">
+    <h2 class="section-title">Highlight Performances</h2>
+    <p class="section-subtitle">Live Shows &amp; Television</p>
+    <div class="video-grid">
+
+      <a href="https://www.youtube.com/watch?v=hxD10j0t9t4" target="_blank" class="video-card">
+        <img src="https://images.squarespace-cdn.com/content/v1/58c55488414fb5f3a7691482/1746817495130-84E916FBPMIY7F88LCD1/DSC00496.JPG" alt="Coachella with Brian May">
+        <div class="play-icon"><svg viewBox="0 0 24 24"><polygon points="5,3 19,12 5,21"/></svg></div>
+        <div class="video-card-info">
+          <h3>Coachella With Brian May</h3>
+          <p>Empire Polo Club &bull; April 2025</p>
+        </div>
+      </a>
+
+      <a href="https://www.youtube.com/watch?v=USDhRcsUY90" target="_blank" class="video-card">
+        <img src="https://images.squarespace-cdn.com/content/v1/58c55488414fb5f3a7691482/1746817239881-3ZLIX1E3TTM2EB7NVT85/benson-boone-grammys-performance-17.jpg" alt="67th Annual Grammy Awards">
+        <div class="play-icon"><svg viewBox="0 0 24 24"><polygon points="5,3 19,12 5,21"/></svg></div>
+        <div class="video-card-info">
+          <h3>67th Annual Grammy Awards</h3>
+          <p>Crypto.com Arena &bull; Feb 2025</p>
+        </div>
+      </a>
+
+      <a href="https://www.youtube.com/watch?v=HyOGTpjcDkM" target="_blank" class="video-card">
+        <img src="https://images.squarespace-cdn.com/content/v1/58c55488414fb5f3a7691482/1746818145690-X6L132Z0RTIFBEJRW2RZ/BB+-+Lolla+Chile+Shayden+7.JPG" alt="Lollapalooza Festival">
+        <div class="play-icon"><svg viewBox="0 0 24 24"><polygon points="5,3 19,12 5,21"/></svg></div>
+        <div class="video-card-info">
+          <h3>Lollapalooza Festival</h3>
+          <p>Chile &bull; March 2025</p>
+        </div>
+      </a>
+
+      <a href="https://www.youtube.com/watch?v=rzZxZWkbt-Q" target="_blank" class="video-card">
+        <img src="https://images.squarespace-cdn.com/content/v1/58c55488414fb5f3a7691482/1746818456137-DY0VLC81AP7O08PME8T3/ACL+BB+-+Mclean+2.jpg" alt="Austin City Limits">
+        <div class="play-icon"><svg viewBox="0 0 24 24"><polygon points="5,3 19,12 5,21"/></svg></div>
+        <div class="video-card-info">
+          <h3>Austin City Limits Music Festival</h3>
+          <p>Austin &bull; October 2024</p>
+        </div>
+      </a>
+
+      <a href="https://www.youtube.com/watch?v=paNoWoSoAb0" target="_blank" class="video-card">
+        <img src="https://images.squarespace-cdn.com/content/v1/58c55488414fb5f3a7691482/1746991292813-SDWFLM182ZHQFVZDFONX/benson-boone-does-backflips-performing-at-vmas-28.jpg" alt="MTV VMAs">
+        <div class="play-icon"><svg viewBox="0 0 24 24"><polygon points="5,3 19,12 5,21"/></svg></div>
+        <div class="video-card-info">
+          <h3>MTV Video Music Awards (VMAs)</h3>
+          <p>New York &bull; Sept 2024</p>
+        </div>
+      </a>
+
+      <a href="https://youtu.be/6GtsbsF-Jl8" target="_blank" class="video-card">
+        <img src="https://images.squarespace-cdn.com/content/v1/58c55488414fb5f3a7691482/1702592817246-I2RPICCUJ5FWW1GWWN9X/Karol%2BG%2B-%2BNBC%2BToday%2BShow%2BConcert%2BSeries%2B-%2BSimon%2BLindenblatt%2B-%2BSM_026.jpg" alt="The Today Show">
+        <div class="play-icon"><svg viewBox="0 0 24 24"><polygon points="5,3 19,12 5,21"/></svg></div>
+        <div class="video-card-info">
+          <h3>The Today Show</h3>
+          <p>Rockefeller Center &bull; June 2023</p>
+        </div>
+      </a>
+
+      <a href="https://www.youtube.com/watch?v=_J-BOAMt4tc" target="_blank" class="video-card">
+        <img src="https://images.squarespace-cdn.com/content/v1/58c55488414fb5f3a7691482/1685638820730-0SYYTL1FT7NTG1L863V0/341140394_745190297081787_1179485444272017201_n.jpg" alt="SNL">
+        <div class="play-icon"><svg viewBox="0 0 24 24"><polygon points="5,3 19,12 5,21"/></svg></div>
+        <div class="video-card-info">
+          <h3>Saturday Night Live</h3>
+          <p>NBC Studios &bull; April 13th 2023</p>
+        </div>
+      </a>
+
+      <a href="https://www.youtube.com/watch?v=bLmcdkqIbZQ" target="_blank" class="video-card">
+        <img src="https://images.squarespace-cdn.com/content/v1/58c55488414fb5f3a7691482/1702593943340-4SUWWNFYOLIVH95SCBB9/2175E46F-7F59-4363-811F-8869017CD053.JPG" alt="Lollapalooza">
+        <div class="play-icon"><svg viewBox="0 0 24 24"><polygon points="5,3 19,12 5,21"/></svg></div>
+        <div class="video-card-info">
+          <h3>Lollapalooza</h3>
+          <p>Chicago &bull; Sept 2023</p>
+        </div>
+      </a>
+
+      <a href="https://www.youtube.com/watch?v=MQSos6YvrKk" target="_blank" class="video-card">
+        <img src="https://images.squarespace-cdn.com/content/v1/58c55488414fb5f3a7691482/1685639299252-ZKUFGEN1VTJR4XR6TN80/maxresdefault.jpg" alt="Tiny Desk">
+        <div class="play-icon"><svg viewBox="0 0 24 24"><polygon points="5,3 19,12 5,21"/></svg></div>
+        <div class="video-card-info">
+          <h3>Tiny Desk</h3>
+          <p>NPR Studios &bull; May 2023</p>
+        </div>
+      </a>
+
+      <a href="https://www.youtube.com/watch?v=MQSos6YvrKk" target="_blank" class="video-card">
+        <img src="https://images.squarespace-cdn.com/content/v1/58c55488414fb5f3a7691482/1651520791572-FZ0TYZ7LUUVAQXID00D5/DSC04612.JPG" alt="Coachella 2022">
+        <div class="play-icon"><svg viewBox="0 0 24 24"><polygon points="5,3 19,12 5,21"/></svg></div>
+        <div class="video-card-info">
+          <h3>Coachella Music And Arts Festival</h3>
+          <p>California &bull; April 2022</p>
+        </div>
+      </a>
+
+      <a href="https://www.youtube.com/watch?v=MQSos6YvrKk" target="_blank" class="video-card">
+        <img src="https://images.squarespace-cdn.com/content/v1/58c55488414fb5f3a7691482/1640807355482-N4U1U8R1GZ5YAHBZYL69/Karol%2BG%2B-%2BMacys%2B%2B3.jpg" alt="Macy's Thanksgiving Parade">
+        <div class="play-icon"><svg viewBox="0 0 24 24"><polygon points="5,3 19,12 5,21"/></svg></div>
+        <div class="video-card-info">
+          <h3>Macy's Thanksgiving Parade</h3>
+          <p>NYC &bull; Nov 26th, 2020</p>
+        </div>
+      </a>
+
+      <a href="https://www.youtube.com/watch?v=MQSos6YvrKk" target="_blank" class="video-card">
+        <img src="https://images.squarespace-cdn.com/content/v1/58c55488414fb5f3a7691482/1647046494921-GBXYHTY3SYJB19KS0N1P/KG%2B-%2BBillboard%2BWIM%2BPhotos%2B6.jpg" alt="Billboard WIM Awards">
+        <div class="play-icon"><svg viewBox="0 0 24 24"><polygon points="5,3 19,12 5,21"/></svg></div>
+        <div class="video-card-info">
+          <h3>Billboard WIM Awards</h3>
+          <p>Youtube Theater &bull; March 2nd, 2022</p>
+        </div>
+      </a>
+
+      <a href="https://www.youtube.com/watch?v=MQSos6YvrKk" target="_blank" class="video-card">
+        <img src="https://images.squarespace-cdn.com/content/v1/58c55488414fb5f3a7691482/1607957765532-JI0SC0VUY0MISA20K4NL/Karol+G+-+Latin+Grammy+2.jpg" alt="Latin Grammys">
+        <div class="play-icon"><svg viewBox="0 0 24 24"><polygon points="5,3 19,12 5,21"/></svg></div>
+        <div class="video-card-info">
+          <h3>21st Annual Latin Grammys Awards</h3>
+          <p>FTX Arena &bull; Nov 19th, 2020</p>
+        </div>
+      </a>
+
+      <a href="https://www.youtube.com/watch?v=MQSos6YvrKk" target="_blank" class="video-card">
+        <img src="https://images.squarespace-cdn.com/content/v1/58c55488414fb5f3a7691482/1630548527242-03H3NAI90P6QZHKQQ8AT/KG+-+Tiny+Desk2.JPG" alt="NPR Tiny Desk Concert">
+        <div class="play-icon"><svg viewBox="0 0 24 24"><polygon points="5,3 19,12 5,21"/></svg></div>
+        <div class="video-card-info">
+          <h3>NPR Tiny Desk Concert</h3>
+          <p>Miami &bull; May 2021</p>
+        </div>
+      </a>
+
+      <a href="https://www.ellentube.com/video/benson-boone-performs-ghost-town.html" target="_blank" class="video-card">
+        <img src="https://images.squarespace-cdn.com/content/v1/58c55488414fb5f3a7691482/1685639455265-BLKZ2IK1I9X11TI2VTKH/post_40011.jpg" alt="Ellen DeGeneres Show">
+        <div class="play-icon"><svg viewBox="0 0 24 24"><polygon points="5,3 19,12 5,21"/></svg></div>
+        <div class="video-card-info">
+          <h3>Ellen DeGeneres Show</h3>
+          <p>Warner Bros Studios &bull; Los Angeles, CA</p>
+        </div>
+      </a>
+
+    </div>
+  </div>
+</section>
+
+<!-- 6. PERFORMING WITH KAROL G -->
+<section>
+  <div class="container">
+    <div class="artist-header">
+      <h2>Performing with Karol G since 2015</h2>
+      <a href="https://www.instagram.com/karolg/" target="_blank">@karolg</a>
+    </div>
+    <div class="photo-gallery">
+      <img src="https://images.squarespace-cdn.com/content/v1/58c55488414fb5f3a7691482/1746994260086-OXOGZ7PWUUOS1HMM18GR/DSC05509+2.JPG" alt="Karol G" loading="lazy">
+      <img src="https://images.squarespace-cdn.com/content/v1/58c55488414fb5f3a7691482/1746994455069-8DGV9CALEKXMUQ3ANWRG/MSB+Latam+-+Javier+Boselli++36.jpg" alt="Karol G" loading="lazy">
+      <img src="https://images.squarespace-cdn.com/content/v1/58c55488414fb5f3a7691482/1746994261273-67GCRHKQSUWKCTB0DWJ7/AEEFCB73-1F93-4F87-A11C-1CA5A9B2141A.JPG" alt="Karol G" loading="lazy">
+      <img src="https://images.squarespace-cdn.com/content/v1/58c55488414fb5f3a7691482/1672106233030-A482FRX8EBDR7YAMQFXE/KG+SL+Tour+Las+Vegas+-+Felipe+Orvi+2.JPG" alt="Karol G" loading="lazy">
+      <img src="https://images.squarespace-cdn.com/content/v1/58c55488414fb5f3a7691482/1746994249075-Z6VNDJFJ7N4E35I9CXUO/MSB+EU+Pipe+Orvi+2.JPG" alt="Karol G" loading="lazy">
+      <img src="https://images.squarespace-cdn.com/content/v1/58c55488414fb5f3a7691482/1746994255968-EGXW8C1NX8ED79Z4N0KU/KG+-+MSB+NYC+Felipe+Orvi+1.JPG" alt="Karol G" loading="lazy">
+      <img src="https://images.squarespace-cdn.com/content/v1/58c55488414fb5f3a7691482/1746994278232-OVWPD79F7OMBM59ONK4A/MSB+EU+Pipe+Orvi+21.jpg" alt="Karol G" loading="lazy">
+      <img src="https://images.squarespace-cdn.com/content/v1/58c55488414fb5f3a7691482/1746994392225-2Q2N4JETEBEUG59GD2SW/MSB+Mexico+-+Felipe+Orvi+33.jpg" alt="Karol G" loading="lazy">
+      <img src="https://images.squarespace-cdn.com/content/v1/58c55488414fb5f3a7691482/1640808759359-DKJ1HJJK6XFXRAK07QKK/IMG_7450.JPG" alt="Karol G" loading="lazy">
+      <img src="https://images.squarespace-cdn.com/content/v1/58c55488414fb5f3a7691482/1640808763308-ZS19CI4KK28TK49V3JTD/dsc07466.JPG" alt="Karol G" loading="lazy">
+      <img src="https://images.squarespace-cdn.com/content/v1/58c55488414fb5f3a7691482/1640808809337-036I7LEXDRR8M0ZKBD27/Neon+-+KG+Photos3.jpg" alt="Karol G" loading="lazy">
+      <img src="https://images.squarespace-cdn.com/content/v1/58c55488414fb5f3a7691482/1672106171212-T3IXE6U6ON0B1YJZLLSA/KG+SL+Tour+MSG+-+Julio+Miranda++1.JPG" alt="Karol G" loading="lazy">
+      <img src="https://images.squarespace-cdn.com/content/v1/58c55488414fb5f3a7691482/1672106138955-M2WBLDFCXTTQ1CH1DG8X/KG+SL+Tour+LA+-+Phraa3.JPG" alt="Karol G" loading="lazy">
+      <img src="https://images.squarespace-cdn.com/content/v1/58c55488414fb5f3a7691482/1640808563019-6URUXWBESILTHCKJFIWL/KG+Bichota+Tour+Denver+1.jpg" alt="Karol G" loading="lazy">
+      <img src="https://images.squarespace-cdn.com/content/v1/58c55488414fb5f3a7691482/1672106164615-7MKF9IRKNEF52D6QO785/KG+SL+Tour+LA+-+Phraa2.JPG" alt="Karol G" loading="lazy">
+      <img src="https://images.squarespace-cdn.com/content/v1/58c55488414fb5f3a7691482/1640808648338-9KZ3W5VTXU5GAHPTPKPB/KG+Bichota+Tour+San+Diego++6.jpg" alt="Karol G" loading="lazy">
+      <img src="https://images.squarespace-cdn.com/content/v1/58c55488414fb5f3a7691482/1651544117320-UA13N0HG0369R8QTTV99/DSC04976.JPG" alt="Karol G" loading="lazy">
+      <img src="https://images.squarespace-cdn.com/content/v1/58c55488414fb5f3a7691482/1651544073766-FUUMWX67N5A2VK74T2IB/KG+-+Coachella+Felipe+Orvi+Weekend+1+113.JPG" alt="Karol G" loading="lazy">
+      <img src="https://images.squarespace-cdn.com/content/v1/58c55488414fb5f3a7691482/1641186945123-UEE65X3ZNVH1BTJB56XA/Karol+G+-+Verizon+7.jpg" alt="Karol G" loading="lazy">
+      <img src="https://images.squarespace-cdn.com/content/v1/58c55488414fb5f3a7691482/1640808583845-03PIW5JDCCK05JOVF1YM/KG+Bichota+Tour+Denver+8.jpg" alt="Karol G" loading="lazy">
+      <img src="https://images.squarespace-cdn.com/content/v1/58c55488414fb5f3a7691482/1656891961570-MIZ360UGGQTCZ9RHWE65/KG+-+El+Salvador+It%27sFranz+27.jpg" alt="Karol G" loading="lazy">
+      <img src="https://images.squarespace-cdn.com/content/v1/58c55488414fb5f3a7691482/1651544096926-COP3YFH1I4Q1QVAFP6ZE/KG+-+Coachella+Chris+Cornejo+Weekend+1+38.jpg" alt="Karol G" loading="lazy">
+      <img src="https://images.squarespace-cdn.com/content/v1/58c55488414fb5f3a7691482/1672106169151-73BWUCCLO4U9F188KVHU/KG+SL+Tour+Miami+-+Phraa++1.jpeg" alt="Karol G" loading="lazy">
+      <img src="https://images.squarespace-cdn.com/content/v1/58c55488414fb5f3a7691482/1640808619075-5WV8ZOHJ8ZCGBLFB418U/KG+Bichota+Tour+Miami+Toni++1.jpg" alt="Karol G" loading="lazy">
+      <img src="https://images.squarespace-cdn.com/content/v1/58c55488414fb5f3a7691482/1640808489081-4G3SAIL75GH1OUFM3W06/KG+Bichota+Tour+2.jpg" alt="Karol G" loading="lazy">
+      <img src="https://images.squarespace-cdn.com/content/v1/58c55488414fb5f3a7691482/1640808571422-T9XY7VJJVAQM06YQFN1T/KG+Bichota+Tour+Denver+3.jpg" alt="Karol G" loading="lazy">
+      <img src="https://images.squarespace-cdn.com/content/v1/58c55488414fb5f3a7691482/1641187134749-K5XSUS3YABWVBZID7LHN/KG+-+Pal+Norte.JPG" alt="Karol G" loading="lazy">
+      <img src="https://images.squarespace-cdn.com/content/v1/58c55488414fb5f3a7691482/1641186971275-VLUO7TTEOSRN0K4V3JTD/DSC01023.JPG" alt="Karol G" loading="lazy">
+      <img src="https://images.squarespace-cdn.com/content/v1/58c55488414fb5f3a7691482/1641187118238-LXT6R7JAAM0R2ES8RBRO/Karol+G.jpg" alt="Karol G" loading="lazy">
+      <img src="https://images.squarespace-cdn.com/content/v1/58c55488414fb5f3a7691482/1656891936470-V53T8D2XFWGSB3NNOVXH/KG+-+El+Salvador+It%27sFranz+3.jpg" alt="Karol G" loading="lazy">
+      <img src="https://images.squarespace-cdn.com/content/v1/58c55488414fb5f3a7691482/1656891946490-ECAEYDNKCZ8Z382JHJS7/KG+-+El+Salvador+It%27sFranz+18.jpg" alt="Karol G" loading="lazy">
+      <img src="https://images.squarespace-cdn.com/content/v1/58c55488414fb5f3a7691482/1656891966022-DSCEGHSJBF8F8AYPZ6UB/KG+-+Ecuador+It%27sFranz13.jpg" alt="Karol G" loading="lazy">
+      <img src="https://images.squarespace-cdn.com/content/v1/58c55488414fb5f3a7691482/1656891976097-B01SQCYDBZF523XREKUP/KG+-+Ecuador+It%27sFranz16.jpg" alt="Karol G" loading="lazy">
+    </div>
+    <div style="text-align:center; margin-top:32px;">
+      <a href="https://youtube.com/playlist?list=PLKcDGsq5nD5d9DlN-MzM42u5phwA83NUc" target="_blank" class="btn btn-dark">Watch Videos</a>
+    </div>
+  </div>
+</section>
+
+<!-- 7. PERFORMING WITH BENSON BOONE -->
+<section class="section-alt">
+  <div class="container">
+    <div class="artist-header">
+      <h2>Performing with Benson Boone since 2022</h2>
+      <a href="https://www.instagram.com/bensonboone/" target="_blank">@bensonboone</a>
+    </div>
+    <div class="photo-gallery">
+      <img src="https://images.squarespace-cdn.com/content/v1/58c55488414fb5f3a7691482/1746817923128-IF743C9XPH33DHVDBMSG/benson-1-2.jpg" alt="Benson Boone" loading="lazy">
+      <img src="https://images.squarespace-cdn.com/content/v1/58c55488414fb5f3a7691482/1746992341155-7MYMSJ4C2V6FNYXN72LM/BENSONBOONE2025_0405_215822-_VND-2.jpg" alt="Benson Boone" loading="lazy">
+      <img src="https://images.squarespace-cdn.com/content/v1/58c55488414fb5f3a7691482/1746992412362-5UH9GYSNP43NKXJRV13R/Snapinst.app_484399499_17865858255344146_3643653484350922867_n_1080.jpg" alt="Benson Boone" loading="lazy">
+      <img src="https://images.squarespace-cdn.com/content/v1/58c55488414fb5f3a7691482/1746992444197-7HMJ2WGLSAX0P8YHVWWR/BB+-+Rolling+Shayden+9.JPG" alt="Benson Boone" loading="lazy">
+      <img src="https://images.squarespace-cdn.com/content/v1/58c55488414fb5f3a7691482/1746992507957-76SWA4UJEN2BB0Q994FO/Aus+BB+-+Mclean+2.jpeg" alt="Benson Boone" loading="lazy">
+      <img src="https://images.squarespace-cdn.com/content/v1/58c55488414fb5f3a7691482/1746992535779-3Q08FDN4MBWBBUUJCDC0/Aus+BB+-+Mclean+6.jpeg" alt="Benson Boone" loading="lazy">
+      <img src="https://images.squarespace-cdn.com/content/v1/58c55488414fb5f3a7691482/1746992571107-VTYBJWZ50KLL8ZRWFRMZ/AUS+BB+-+Shayden+3.jpg" alt="Benson Boone" loading="lazy">
+      <img src="https://images.squarespace-cdn.com/content/v1/58c55488414fb5f3a7691482/1746992640197-AQR8OS7HC2JNVUV9DFE6/BB+-+Boston+Photos+3.jpg" alt="Benson Boone" loading="lazy">
+      <img src="https://images.squarespace-cdn.com/content/v1/58c55488414fb5f3a7691482/1746992599605-PS2EQ3Z12DU3OQN09ZZZ/Seoul+BB+-+Shayden+3.jpg" alt="Benson Boone" loading="lazy">
+    </div>
+  </div>
+</section>
+
+<!-- 8. OTHER ARTISTS -->
+<section>
+  <div class="container">
+    <h2 class="section-title">Other Artists</h2>
+    <div style="height:48px;"></div>
+
+    <!-- Billy Porter -->
+    <div class="artist-header">
+      <h2>Performing with Billy Porter</h2>
+      <a href="https://www.instagram.com/theebillyporter/" target="_blank">@theebillyporter</a>
+    </div>
+    <p style="text-align:center; color:var(--text-light); margin-top:-36px; margin-bottom:36px; font-size:14px;">
+      Bloomingdale's "Best Holiday Ever" Window Display &mdash; NYC, November 2022
+    </p>
+    <div class="photo-gallery" style="max-width:900px; margin:0 auto;">
+      <img src="https://images.squarespace-cdn.com/content/v1/58c55488414fb5f3a7691482/1671753657926-S308IIRJWC7XXDG8XH1V/Billy+Porter+Bloomingdales+-+Julio+Miranda+17.jpg" alt="Billy Porter" loading="lazy">
+      <img src="https://images.squarespace-cdn.com/content/v1/58c55488414fb5f3a7691482/1671753635379-B9ES07AY973Z5NFKK2A0/Billy+Porter+Bloomingdales+-+Julio+Miranda+16.jpg" alt="Billy Porter" loading="lazy">
+      <img src="https://images.squarespace-cdn.com/content/v1/58c55488414fb5f3a7691482/1671753696130-RARQ9AVYV7ZOLA32XLIJ/Billy+Porter+Bloomingdales+-+Julio+Miranda+33.jpg" alt="Billy Porter" loading="lazy">
+    </div>
+    <div style="text-align:center; margin-top:32px;">
+      <a href="https://youtube.com/playlist?list=PLKcDGsq5nD5cd89M5YcF108XgS12CLqjh" target="_blank" class="btn btn-dark">Watch Videos</a>
+    </div>
+
+    <div style="height:80px;"></div>
+
+    <!-- Luis Fonsi -->
+    <div class="artist-header">
+      <h2>Performing with Luis Fonsi</h2>
+      <a href="https://www.instagram.com/luisfonsi/" target="_blank">@luisfonsi</a>
+    </div>
+    <p style="text-align:center; color:var(--text-light); margin-top:-36px; margin-bottom:36px; font-size:14px;">
+      Luis Fonsi's United Arab Emirates debut &mdash; Saudi International Golf Tournament &mdash; Saudi Arabia, February 1st 2020
+    </p>
+    <div class="photo-gallery" style="max-width:1000px; margin:0 auto;">
+      <img src="https://images.squarespace-cdn.com/content/v1/58c55488414fb5f3a7691482/1630549229589-F9UVEY0B26YRUONUF5Y3/Luis+Fonsi6.png" alt="Luis Fonsi" loading="lazy">
+      <img src="https://images.squarespace-cdn.com/content/v1/58c55488414fb5f3a7691482/1630549221635-64TXCOZY6W3XSYOM2ELO/Luis+Fonsi5.jpg" alt="Luis Fonsi" loading="lazy">
+      <img src="https://images.squarespace-cdn.com/content/v1/58c55488414fb5f3a7691482/1630549220619-NIO2A3L6Z1AS8NJYE3OE/Luis+Fonsi4.jpeg" alt="Luis Fonsi" loading="lazy">
+      <img src="https://images.squarespace-cdn.com/content/v1/58c55488414fb5f3a7691482/1630549222000-HBXL0TEF4AWE73SZDQPX/Luis+Fonsi1.jpg" alt="Luis Fonsi" loading="lazy">
+    </div>
+  </div>
+</section>
+
+<!-- 9. VEVO LIVE VIDEOS -->
+<section class="section-alt" style="text-align:center;">
+  <div class="container">
+    <h2 class="section-title">Vevo Live Videos</h2>
+    <p class="section-subtitle">Live Performances</p>
+    <a href="https://youtube.com/playlist?list=PLKcDGsq5nD5f9JqDpKmVFQv77bvks4DCE" target="_blank" class="btn btn-dark">Watch Playlist</a>
+  </div>
+</section>
+
+<!-- 10. ABOUT -->
+<section class="cta-section" id="about">
+  <h2>About</h2>
+  <p>Find more about Sus and her story.</p>
+  <a href="https://www.youtube.com/watch?v=PqrVytCHG7k" target="_blank" class="btn btn-dark">Learn More &rarr;</a>
+</section>
+
+<!-- 11. CONTACT -->
+<section class="cta-section section-alt" id="contact">
+  <h2>Contact</h2>
+  <p>Write a message to Sus if you would like to get in touch.</p>
+  <a href="mailto:contact@susvasquez.com" class="btn btn-dark">Get In Touch &rarr;</a>
+</section>
+
+<!-- 12. ENDORSEMENTS / SPONSORS -->
+<section>
+  <div class="container">
+    <h2 class="section-title" style="font-size:20px; font-family:'Montserrat',sans-serif; font-weight:500; letter-spacing:2px; text-transform:uppercase;">Sus proudly endorses these companies</h2>
+    <div style="height:48px;"></div>
+    <div class="endorsements-grid">
+      <a href="https://www.fender.com" target="_blank"><img src="https://images.squarespace-cdn.com/content/v1/58c55488414fb5f3a7691482/1640464823808-DSE3HT4POYVIVYGRUMZ0/4d4589e92226cb81ab7f819416c197db.jpg" alt="Fender" loading="lazy"></a>
+      <a href="https://www.taylorguitars.com" target="_blank"><img src="https://images.squarespace-cdn.com/content/v1/58c55488414fb5f3a7691482/1640465206969-CAOO5EDW3CRIGMXZOBD0/Taylor_Guitars_Logo.jpg" alt="Taylor Guitars" loading="lazy"></a>
+      <a href="https://www.kemper-amps.com" target="_blank"><img src="https://images.squarespace-cdn.com/content/v1/58c55488414fb5f3a7691482/1640461753134-JJ7L0N2AI74UMG539YVS/kemperlogo.png" alt="Kemper" loading="lazy"></a>
+      <a href="https://godinguitars.com" target="_blank"><img src="https://images.squarespace-cdn.com/content/v1/58c55488414fb5f3a7691482/1714778832859-NXEWASKAU4FBOFOOA0OF/godinn.png" alt="Godin" loading="lazy"></a>
+      <a href="https://www.jimdunlop.com" target="_blank"><img src="https://images.squarespace-cdn.com/content/v1/58c55488414fb5f3a7691482/1565538951059-5MLLYWGV8LU9AQLKRBER/Dunlop%2520Logo.jpg" alt="Dunlop" loading="lazy"></a>
+      <a href="https://www.elixirstrings.com" target="_blank"><img src="https://images.squarespace-cdn.com/content/v1/58c55488414fb5f3a7691482/1565538950486-XEDDUEY04YFBQ3LAKS8P/bpdxoo1vkfhqdtriggfm.gif" alt="Elixir Strings" loading="lazy"></a>
+      <a href="https://www.takamine.com/welcome" target="_blank"><img src="https://images.squarespace-cdn.com/content/v1/58c55488414fb5f3a7691482/1640465098749-XZAQFCK0F7NE9UE3U29T/Takamine-Logo.png" alt="Takamine" loading="lazy"></a>
+      <a href="https://www.eventideaudio.com" target="_blank"><img src="https://images.squarespace-cdn.com/content/v1/58c55488414fb5f3a7691482/1565538950891-751V0QO7YUDI4OT6LXZP/eventide-audio-vector-logo.png" alt="Eventide Audio" loading="lazy"></a>
+      <a href="https://vegatrem.com" target="_blank"><img src="https://images.squarespace-cdn.com/content/v1/58c55488414fb5f3a7691482/1640461675386-DN2W1E290T6QKRMRMOKZ/Vega-Trem-logotipo.png" alt="Vega-Trem" loading="lazy"></a>
+      <a href="https://www.lslinstruments.com" target="_blank"><img src="https://images.squarespace-cdn.com/content/v1/58c55488414fb5f3a7691482/1565538951325-QJCARO10HJ44CTR3DLWE/LSL-Logo-001.jpg" alt="LSL Instruments" loading="lazy"></a>
+      <a href="https://monocreators.com" target="_blank"><img src="https://images.squarespace-cdn.com/content/v1/58c55488414fb5f3a7691482/1647046082959-XJ3NYVRNQDF3CYRW68V1/mono_cmyk_01.png" alt="Mono Creators" loading="lazy"></a>
+      <a href="https://neuraldsp.com" target="_blank"><img src="https://images.squarespace-cdn.com/content/v1/58c55488414fb5f3a7691482/1647046244206-XU0TE8U6OTFS521BUN4O/qr03jghnm0rtiehsd9fn.png" alt="Neural DSP" loading="lazy"></a>
+      <a href="https://www.dimarzio.com" target="_blank"><img src="https://images.squarespace-cdn.com/content/v1/58c55488414fb5f3a7691482/1659364817181-IXDC1QGWXM6B1474METB/Dimarzio.jpg.png" alt="DiMarzio" loading="lazy"></a>
+      <a href="https://www.adv-sound.com" target="_blank"><img src="https://images.squarespace-cdn.com/content/v1/58c55488414fb5f3a7691482/1659365179382-9A8JFAKWTJ98AXRHK7F/5USMmXWF_400x400.jpg" alt="ADV Sound" loading="lazy"></a>
+    </div>
+  </div>
+</section>
+
+<!-- 13. GEAR DEMOS -->
+<section class="section-alt">
+  <div class="container">
+    <h2 class="section-title">Gear Demos</h2>
+    <p class="section-subtitle">Video Demos &amp; Lessons</p>
+    <div style="text-align:center;">
+      <a href="https://www.youtube.com/Susvasquez" target="_blank" class="btn btn-dark">Watch on YouTube</a>
+    </div>
+  </div>
+</section>
+
+<!-- 14. INTERVIEWS / PRESS / MASTERCLASSES -->
+<section>
+  <div class="container">
+    <h2 class="section-title">Interviews, Press &amp; Masterclasses</h2>
+    <div style="height:32px;"></div>
+    <div class="press-gallery">
+      <img src="https://images.squarespace-cdn.com/content/v1/58c55488414fb5f3a7691482/1660723179199-9WDCH9SHEYFE3ZGQWP5C/Masterclass+Sus+Salvador+-+Jonathan+2.jpg" alt="Press" loading="lazy">
+      <img src="https://images.squarespace-cdn.com/content/v1/58c55488414fb5f3a7691482/1660723178862-SOUVG7X0E25X4A47X41V/Masterclass+Sus+Salvador+-+Jonathan+5.jpg" alt="Press" loading="lazy">
+      <img src="https://images.squarespace-cdn.com/content/v1/58c55488414fb5f3a7691482/1660723189833-ZUZ5E5DV8EAOK36IPGQG/Masterclass+Sus+Salvador+-+Jonathan+15.jpg" alt="Press" loading="lazy">
+      <img src="https://images.squarespace-cdn.com/content/v1/58c55488414fb5f3a7691482/1660723267116-WPNG1SWB6IZLY764SLR9/Press+Sus.jpg" alt="Press" loading="lazy">
+      <img src="https://images.squarespace-cdn.com/content/v1/58c55488414fb5f3a7691482/1660722897499-IOLJUMEICAFM2H96B00V/Sus+El+Salvador+-+Flyer.jpg" alt="Press" loading="lazy">
+      <img src="https://images.squarespace-cdn.com/content/v1/58c55488414fb5f3a7691482/1660731047030-XW1WR8CY2IOCSXJ4N89E/Sus+-+Masterclass+Salvador+Press+El+Salvador+1.png" alt="Press" loading="lazy">
+      <img src="https://images.squarespace-cdn.com/content/v1/58c55488414fb5f3a7691482/1660723250538-MOB4I0UT2VNGZNIPT847/Masterclass+Sus+Salvador+-+Jonathan+31.jpg" alt="Press" loading="lazy">
+      <img src="https://images.squarespace-cdn.com/content/v1/58c55488414fb5f3a7691482/1660723241754-LV7YE8TH4IZRH95BX1OP/Masterclass+Sus+Salvador+-+Jonathan+27.jpg" alt="Press" loading="lazy">
+      <img src="https://images.squarespace-cdn.com/content/v1/58c55488414fb5f3a7691482/1660723261855-6U3ETHGEO0C2KNC84MQ7/Masterclass+Sus+Salvador+-+Jonathan+36.jpg" alt="Press" loading="lazy">
+      <img src="https://images.squarespace-cdn.com/content/v1/58c55488414fb5f3a7691482/1660730796732-DGUKBI150ZO2Z5MYEIGN/Masterclass+Sus+Salvador+-+Jonathan+81.jpg" alt="Press" loading="lazy">
+      <img src="https://images.squarespace-cdn.com/content/v1/58c55488414fb5f3a7691482/1660730789305-4S5QP4P657Z3MUQ4Q1X3/Masterclass+Sus+Salvador+-+Jonathan+78.jpg" alt="Press" loading="lazy">
+      <img src="https://images.squarespace-cdn.com/content/v1/58c55488414fb5f3a7691482/1660730790469-916WQVKOMFGVAYR9RBM0/Masterclass+Sus+Salvador+-+Jonathan+80.jpg" alt="Press" loading="lazy">
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="social-icons">
+    <a href="https://www.facebook.com/susvasquez" target="_blank" aria-label="Facebook">
+      <svg viewBox="0 0 24 24"><path d="M18 2h-3a5 5 0 00-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 011-1h3z"/></svg>
+    </a>
+    <a href="https://www.youtube.com/Susvasquez" target="_blank" aria-label="YouTube">
+      <svg viewBox="0 0 24 24"><path d="M22.54 6.42a2.78 2.78 0 00-1.94-2C18.88 4 12 4 12 4s-6.88 0-8.6.46a2.78 2.78 0 00-1.94 2A29 29 0 001 11.75a29 29 0 00.46 5.33A2.78 2.78 0 003.4 19.1c1.72.46 8.6.46 8.6.46s6.88 0 8.6-.46a2.78 2.78 0 001.94-2 29 29 0 00.46-5.25 29 29 0 00-.46-5.43zM9.75 15.02V8.48l5.75 3.27-5.75 3.27z"/></svg>
+    </a>
+    <a href="https://instagram.com/susvasquez" target="_blank" aria-label="Instagram">
+      <svg viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z"/></svg>
+    </a>
+    <a href="mailto:contact@susvasquez.com" aria-label="Email">
+      <svg viewBox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6" fill="none" stroke="currentColor" stroke-width="2"/></svg>
+    </a>
+  </div>
+  <a href="#home" class="back-to-top">Back to Top</a>
+</footer>
+
+<!-- LIGHTBOX -->
+<div class="lightbox" id="lightbox">
+  <button class="lightbox-close">&times;</button>
+  <img src="" alt="">
+</div>
+
+<script>
+  // Nav scroll effect
+  window.addEventListener('scroll', () => {
+    document.getElementById('nav').classList.toggle('scrolled', window.scrollY > 50);
+  });
+
+  // Mobile menu
+  document.getElementById('hamburger').addEventListener('click', () => {
+    document.getElementById('navLinks').classList.toggle('open');
+  });
+
+  // Close mobile menu on link click
+  document.querySelectorAll('.nav-links a').forEach(link => {
+    link.addEventListener('click', () => {
+      document.getElementById('navLinks').classList.remove('open');
+    });
+  });
+
+  // Lightbox for gallery images
+  const lightbox = document.getElementById('lightbox');
+  const lightboxImg = lightbox.querySelector('img');
+
+  document.querySelectorAll('.photo-gallery img, .press-gallery img').forEach(img => {
+    img.addEventListener('click', () => {
+      lightboxImg.src = img.src;
+      lightbox.classList.add('active');
+    });
+  });
+
+  lightbox.addEventListener('click', () => {
+    lightbox.classList.remove('active');
+    lightboxImg.src = '';
+  });
+
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') {
+      lightbox.classList.remove('active');
+      lightboxImg.src = '';
+    }
+  });
+</script>
+
+</body>
+</html>
